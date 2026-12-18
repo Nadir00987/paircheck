@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env*
+coverage/
+private/
+report.json
+report.md
+checks.xml
+*.log

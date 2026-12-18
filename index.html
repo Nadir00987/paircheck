@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare saved AI responses and see which checks changed between runs."
+    />
+    <title>Paircheck · LLM regression testing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">
+          <svg
+            viewBox="0 0 24 24"
+            width="38"
+            height="38"
+            stroke-width="2"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M2 5h8v14H2zM14 5h8v14h-8zM2 11h8m4 3h8" /></svg
+          >Paircheck
+        </div>
+        <div class="row muted">
+          <svg
+            aria-hidden="true"
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+          >
+            <rect x="4" y="9" width="12" height="9" rx="2" />
+            <path d="M6 9V6a4 4 0 0 1 8 0v3" />
+          </svg>
+          Local processing
+        </div>
+      </header>
+      <div role="status" id="notice" hidden></div>
+      <section class="bar intro">
+        <div>
+          <h1>Compare runs</h1>
+          <p>Find regressions in saved AI responses, even when the score stays flat.</p>
+        </div>
+        <div class="tools">
+          <button id="demo">Reset demo</button><button id="open">Open JSONL</button
+          ><input type="file" hidden id="file" accept=".jsonl,.ndjson,.txt" /><button
+            class="primary"
+            id="edit"
+          >
+            Compare data
+          </button>
+        </div>
+      </section>
+      <section class="panel summary">
+        <div>
+          <div class="bar">
+            <h2>Checks passed</h2>
+            <span id="source" class="badge"></span>
+          </div>
+          <div id="bars"></div>
+        </div>
+        <div><span>New failures</span><b class="loss" id="lost"></b></div>
+        <div><span>Recovered</span><b class="gain" id="won"></b></div>
+        <div>
+          <span>CI outcome</span><strong id="gate"></strong
+          ><label class="row muted"><input type="checkbox" id="strict" />Strict mode</label>
+        </div>
+      </section>
+      <div class="bar options">
+        <div class="tools">
+          <input
+            type="search"
+            id="search"
+            aria-label="Find case by ID"
+            placeholder="Search case ID"
+          /><select id="filter" aria-label="Filter cases">
+            <option>All cases</option>
+            <option>New failures</option>
+            <option>Recovered</option>
+            <option>Failing now</option>
+            <option>Mixed</option>
+          </select>
+        </div>
+        <div class="tools">
+          <select aria-label="Report format" id="format">
+            <option>JSON</option>
+            <option>Markdown</option>
+            <option>JUnit XML</option></select
+          ><button id="save">Save report</button>
+        </div>
+      </div>
+      <div class="split">
+        <aside class="panel">
+          <div class="bar pad">
+            <h2>Cases</h2>
+            <span class="muted" id="count"></span>
+          </div>
+          <nav id="list" aria-label="Case list"></nav>
+        </aside>
+        <section class="panel pad stack" id="detail">
+          <div class="bar">
+            <div class="row">
+              <h2 id="case"></h2>
+              <span id="state" class="badge"></span>
+            </div>
+            <label class="row muted"
+              ><input type="checkbox" id="diff" checked />Highlight changes</label
+            >
+          </div>
+          <div class="pair">
+            <div>
+              <div class="tag">Baseline</div>
+              <pre dir="auto" id="before"></pre>
+            </div>
+            <div>
+              <div class="tag">Candidate</div>
+              <pre dir="auto" id="after"></pre>
+            </div>
+          </div>
+          <div class="check">
+            <span class="tag">Rule</span><span class="tag">Before</span
+            ><span class="tag">After</span>
+          </div>
+          <div id="rules"></div>
+          <small>Reports cover every case and omit response text, IDs and rule values.</small>
+        </section>
+      </div>
+      <details>
+        <summary>How are checks counted?</summary>
+        <p>
+          Each rule is one check. A new failure blocks the default CI gate even when another check
+          recovers. Strict mode blocks any current failure. JUnit marks unchanged failures as
+          skipped in the default mode. The highlighter marks the span between the common prefix
+          and suffix.
+        </p>
+      </details>
+      <dialog id="dialog" aria-labelledby="dialogTitle">
+        <div class="stack">
+          <h2 id="dialogTitle">Compare saved responses</h2>
+          <select id="mode" aria-label="Input mode">
+            <option>One paired JSONL file</option>
+            <option>Two runs matched by ID</option>
+          </select>
+          <div id="single" class="stack">
+            <label for="data">Each line needs id, before, after and rules.</label
+            ><textarea id="data" class="mono" rows="8" spellcheck="false"></textarea>
+          </div>
+          <div class="stack" id="double" hidden>
+            <label for="base">Baseline JSONL · id, output, rules</label
+            ><input id="base" type="file" accept=".jsonl,.ndjson,.txt" /><label for="next"
+              >Candidate JSONL · id, output</label
+            ><input id="next" type="file" accept=".jsonl,.ndjson,.txt" /><button id="sample">
+              Try two sample runs
+            </button>
+          </div>
+          <small
+            >Use one JSON object per line. IDs must be unique strings. Files stay in this
+            tab.</small
+          >
+          <details>
+            <summary>Available rules</summary>
+            <p>
+              contains, icontains, excludes and equals use strings. minChars and maxChars use
+              whole numbers. Use {"json":true}, {"hasKey":"id"} or
+              {"jsonAt":["/delivery/zone","EU"]} for JSON.
+            </p>
+          </details>
+          <div id="error" class="alert" hidden role="alert"></div>
+          <div class="tools">
+            <button id="run" class="primary">Run checks</button
+            ><button id="cancel">Cancel</button>
+          </div>
+        </div>
+      </dialog>
+
+      <footer>
+        <span>Paircheck 0.2.0 · MIT · Nadir Nawaz</span
+        ><span>Files are processed in this browser.</span>
+      </footer>
+    </main>
+    <script src="core.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

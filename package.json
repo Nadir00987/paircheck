@@ -1,0 +1,24 @@
+{
+  "name": "paircheck",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Compare saved AI responses and see which checks changed between runs.",
+  "author": "Nadir Nawaz",
+  "license": "MIT",
+  "keywords": [
+    "llm-evaluation",
+    "prompt-engineering",
+    "jsonl",
+    "regression-testing",
+    "ci"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node scripts/browser.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "core.js",
+  "homepage": "https://paircheck-nadir.nadyi-s-0679.chatgpt.site"
+}
