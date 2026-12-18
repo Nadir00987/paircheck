@@ -1,0 +1,6 @@
+{"id":"order-status","before":"{\"status\":\"shipped\",\"eta\":\"Friday\"}","after":"{\"status\":\"shipped\"}","rules":[{"json":true},{"hasKey":"status"},{"hasKey":"eta"}]}
+{"id":"language-switch","before":"Thanks, we're on it.","after":"شکریہ، ہم دیکھ رہے ہیں۔","rules":[{"contains":"شکریہ"},{"maxChars":45}]}
+{"id":"short-reply","before":"Yes, returns are free.","after":"Yes, you can return your order within 14 days at no charge.","rules":[{"maxChars":32},{"contains":"14 days"}]}
+{"id":"cancel-order","before":"CANCEL","after":"CANCEL","rules":[{"equals":"CANCEL"}]}
+{"id":"friendly-tone","before":"HELLO!","after":"Hello!","rules":[{"excludes":"!"}]}
+{"id":"refund-window","before":"Refunds take 3 days.","after":"Allow 3 days.","rules":[{"contains":"3 days"},{"maxChars":40}]}

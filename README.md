@@ -1,6 +1,6 @@
 # Paircheck
 
-[**Open the live demo**](https://paircheck-nadir.nadyi-s-0679.chatgpt.site) · [Mobile view](docs/mobile.png) · [Example cases](examples/support.jsonl) · [MIT license](LICENSE)
+[**Open the live demo**](https://nadir00987.github.io/paircheck/) · [Mobile view](docs/mobile.png) · [Example cases](examples/support.jsonl) · [MIT license](LICENSE)
 
 **Both runs pass 8 of 11 checks. The second one drops a delivery date and breaks a length limit.** Paircheck compares individual rules so a recovery in one case cannot hide a regression in another.
 

@@ -8,7 +8,7 @@
 - Export Markdown and JUnit XML, with a strict CI gate for existing failures.
 - Omit IDs, values and response content from compact reports.
 
-[Open the working demo](https://paircheck-nadir.nadyi-s-0679.chatgpt.site)
+[Open the working demo](https://nadir00987.github.io/paircheck/)
 
 ## 0.1.0 · Initial prototype
 

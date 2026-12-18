@@ -1,0 +1,7 @@
+{"id":"order-status","output":"{\"status\":\"shipped\",\"eta\":\"Friday\"}","rules":[{"json":true},{"hasKey":"status"},{"hasKey":"eta"}]}
+{"id":"language-switch","output":"Thanks, we're on it.","rules":[{"contains":"شکریہ"},{"maxChars":45}]}
+{"id":"short-reply","output":"Yes, returns are free.","rules":[{"maxChars":32},{"contains":"14 days"}]}
+{"id":"cancel-order","output":"CANCEL","rules":[{"equals":"CANCEL"}]}
+{"id":"friendly-tone","output":"HELLO!","rules":[{"excludes":"!"}]}
+{"id":"refund-window","output":"Refunds take 3 days.","rules":[{"contains":"3 days"},{"maxChars":40}]}
+{"id":"delivery-region","output":"{\"delivery\":{\"zone\":\"EU\"}}","rules":[{"jsonAt":["/delivery/zone","EU"]}]}

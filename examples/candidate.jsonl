@@ -1,0 +1,7 @@
+{"id":"delivery-region","output":"{\"delivery\":{\"zone\":\"US\"}}"}
+{"id":"refund-window","output":"Allow 3 days."}
+{"id":"friendly-tone","output":"Hello!"}
+{"id":"cancel-order","output":"CANCEL"}
+{"id":"short-reply","output":"Yes, you can return your order within 14 days at no charge."}
+{"id":"language-switch","output":"شکریہ، ہم دیکھ رہے ہیں۔"}
+{"id":"order-status","output":"{\"status\":\"shipped\"}"}
